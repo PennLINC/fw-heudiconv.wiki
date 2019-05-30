@@ -1,6 +1,6 @@
 # Heudiconv-Style BIDS curation for Flywheel
 
-If running as a command line tool:
+Here's the tl;dr. If running as a command line tool:
 
 1. Make sure you have the [Flywheel CLI](https://docs.flywheel.io/hc/en-us/articles/360008162214-Installing-the-Command-Line-Interface-CLI-) and [SDK](https://pypi.org/project/flywheel-sdk/) installed. Note that this is `flywheel-sdk` and NOT `flywheel`.
 
