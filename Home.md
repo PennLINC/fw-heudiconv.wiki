@@ -1,29 +1,23 @@
 # Heudiconv-Style BIDS curation for Flywheel
 
-If running as a CLI:
+If running as a command line tool:
 
 1. Make sure you have the [Flywheel CLI](https://docs.flywheel.io/hc/en-us/articles/360008162214-Installing-the-Command-Line-Interface-CLI-) and [SDK](https://pypi.org/project/flywheel-sdk/) installed. Note that this is `flywheel-sdk` and NOT `flywheel`.
 
-2. Download the package from pip
-
-`pip install fw-heudiconv`
-
-OR
-
-[Clone or download this repository](https://github.com/PennBBL/fw-heudiconv) to your machine.
+2. Download the package from pip with `pip install fw-heudiconv`, OR [Clone or download this repository](https://github.com/PennBBL/fw-heudiconv) to your machine.
 
 If running on Flywheel:
 1. Install the `fw-heudiconv` gear.
 
 2. Design your heuristic file
 
-3. Run `fw-heudiconv`
+3. Run the `Flywheel Heudiconv` gear
 
-`fw-heudiconv-curate` to curate the dataset into BIDS
+To curate the dataset into BIDS: `fw-heudiconv-curate` or Action = Curate
 
-`fw-heudiconv-export` to export the dataset to your machine
+To export the dataset to your machine: `fw-heudiconv-export` or Action = Export
 
-`fw-heudiconv-tabulate` to list the sequence information for your dataset
+To list the sequence information for your dataset: `fw-heudiconv-tabulate`or Action = Tabulate
 
 Use the flag `--dry_run=True` to test your heuristic.
 
@@ -130,7 +124,7 @@ bids_dataset/
                 sub-C412_ses-task_task-graphlearning_run-05_bold.nii.gz
                 sub-C412_ses-task_task-graphlearning_run-05_events.tsv
 ```
-`fw-heudiconv` allows users to curate datasets into BIDS on Flywheel. For more information on BIDS, see [here](https://bids-specification.readthedocs.io/en/stable/)
+`fw-heudiconv` allows users to curate datasets into BIDS on Flywheel. For more information on BIDS, as well as in-depth descriptions of the valid {key}-{value} pairs and how to use them, see their [readthedocs.io](https://bids-specification.readthedocs.io/en/stable/).
 
 # What is a Heuristic?
 
