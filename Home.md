@@ -32,6 +32,106 @@ Use the flag `--dry_run=True` to test your heuristic.
 
 `fw-heudiconv` is based on the popular `heudiconv` software, ["a flexible DICOM converter for organizing brain imaging data into structured directory layouts"](https://heudiconv.readthedocs.io/en/latest/). `heudiconv` makes use of a user defined heuristic — a discrete set of rules — to standardise naming conventions within the user's project directory. On Flywheel, where processes, analyses, and curation are all automated in the context of BIDS, correct naming is critical. Leveraging `heudiconv`'s conventions and philosophy, `fw-heudiconv` allows users to systemmatically and consistently curate BIDS-valid datasets on Flywheel with most of the bells and whistles included. For an in-depth walkthrough of `heudiconv`, check out [this example](http://reproducibility.stanford.edu/bids-tutorial-series-part-2a/) from Stanford.
 
+# BIDS
+
+BIDS stands for Brain Imaging Directory Structure, and is a standard format for organizing and storing brain imaging data. It prioritizes having imaging scans located in a nested directory structure where the top level is the subject, followed by the imaging session, followed by the modality of measurement. Each imaging file (typically `.nii` format) must have an associated `.json` dictionary, known as a sidecar, that presents the image's metadata. Lastly, the filenames must adhere to a `{key}-{value}.{extension}` naming convention, where key-value pairs are separated by underscores `_`. A dataset description file and a .bidsignore file are also necessary. An example BIDS directory looks like this:
+```
+bids_dataset/
+    .bidsignore
+    dataset_description.json
+    sub-1/
+        anat/
+            sub-1_T1w.json
+            sub-1_T1w.nii.gz
+        dwi/
+            sub-1_acq-HASC55_run-1_dwi.bval
+            sub-1_acq-HASC55_run-1_dwi.json
+            sub-1_acq-HASC55_run-2_dwi.json
+            sub-1_acq-HASC55_run-2_dwi.nii.gz
+            sub-1_acq-HASC92_dwi.json
+            sub-1_acq-HASC92_dwi.nii.gz
+            sub-1_acq-RAND57_dwi.bvec
+            sub-1_acq-RAND57_dwi.json
+        fmap/
+            sub-1_acq-j_epi.json
+            sub-1_acq-j_epi.nii.gz
+    sub-C412/
+        ses-baseline/
+            anat/
+                sub-C412_ses-baseline_T1w.json
+                sub-C412_ses-baseline_T1w.nii.gz
+                sub-C412_ses-baseline_T2w.json
+                sub-C412_ses-baseline_T2w.nii.gz
+            dwi/
+                sub-C412_ses-baseline_acq-HASC55_run-01_dwi.bval
+                sub-C412_ses-baseline_acq-HASC55_run-01_dwi.bvec
+                sub-C412_ses-baseline_acq-HASC55_run-01_dwi.json
+                sub-C412_ses-baseline_acq-HASC55_run-01_dwi.nii.gz
+                sub-C412_ses-baseline_acq-HASC55_run-02_dwi.bval
+                sub-C412_ses-baseline_acq-HASC55_run-02_dwi.bvec
+                sub-C412_ses-baseline_acq-HASC55_run-02_dwi.json
+                sub-C412_ses-baseline_acq-HASC55_run-02_dwi.nii.gz
+                sub-C412_ses-baseline_acq-HASC92_dwi.bval
+                sub-C412_ses-baseline_acq-HASC92_dwi.bvec
+                sub-C412_ses-baseline_acq-HASC92_dwi.json
+                sub-C412_ses-baseline_acq-HASC92_dwi.nii.gz
+                sub-C412_ses-baseline_acq-RAND57_dwi.bval
+                sub-C412_ses-baseline_acq-RAND57_dwi.bvec
+                sub-C412_ses-baseline_acq-RAND57_dwi.json
+                sub-C412_ses-baseline_acq-RAND57_dwi.nii.gz
+            fmap/
+                sub-C412_ses-baseline_dir-PA_epi.bval
+                sub-C412_ses-baseline_dir-PA_epi.bvec
+                sub-C412_ses-baseline_dir-PA_epi.json
+                sub-C412_ses-baseline_dir-PA_epi.nii.gz
+        ses-task/
+            fmap/
+                sub-C412_ses-task_dir-AP_run-01_epi.json
+                sub-C412_ses-task_dir-AP_run-01_epi.nii.gz
+                sub-C412_ses-task_dir-AP_run-02_epi.json
+                sub-C412_ses-task_dir-AP_run-02_epi.nii.gz
+                sub-C412_ses-task_dir-AP_run-03_epi.json
+                sub-C412_ses-task_dir-AP_run-03_epi.nii.gz
+                sub-C412_ses-task_dir-AP_run-04_epi.json
+                sub-C412_ses-task_dir-AP_run-04_epi.nii.gz
+                sub-C412_ses-task_dir-AP_run-05_epi.json
+                sub-C412_ses-task_dir-AP_run-05_epi.nii.gz
+                sub-C412_ses-task_dir-AP_run-06_epi.json
+                sub-C412_ses-task_dir-AP_run-06_epi.nii.gz
+                sub-C412_ses-task_dir-PA_run-01_epi.json
+                sub-C412_ses-task_dir-PA_run-01_epi.nii.gz
+                sub-C412_ses-task_dir-PA_run-02_epi.json
+                sub-C412_ses-task_dir-PA_run-02_epi.nii.gz
+                sub-C412_ses-task_dir-PA_run-03_epi.json
+                sub-C412_ses-task_dir-PA_run-03_epi.nii.gz
+                sub-C412_ses-task_dir-PA_run-04_epi.json
+                sub-C412_ses-task_dir-PA_run-04_epi.nii.gz
+                sub-C412_ses-task_dir-PA_run-05_epi.json
+                sub-C412_ses-task_dir-PA_run-05_epi.nii.gz
+                sub-C412_ses-task_dir-PA_run-06_epi.json
+                sub-C412_ses-task_dir-PA_run-06_epi.nii.gz
+            func/
+                sub-C412_ses-task_task-flanker_bold.json
+                sub-C412_ses-task_task-flanker_bold.nii.gz
+                sub-C412_ses-task_task-flanker_events.tsv
+                sub-C412_ses-task_task-graphlearning_run-01_bold.json
+                sub-C412_ses-task_task-graphlearning_run-01_bold.nii.gz
+                sub-C412_ses-task_task-graphlearning_run-01_events.tsv
+                sub-C412_ses-task_task-graphlearning_run-02_bold.json
+                sub-C412_ses-task_task-graphlearning_run-02_bold.nii.gz
+                sub-C412_ses-task_task-graphlearning_run-02_events.tsv
+                sub-C412_ses-task_task-graphlearning_run-03_bold.json
+                sub-C412_ses-task_task-graphlearning_run-03_bold.nii.gz
+                sub-C412_ses-task_task-graphlearning_run-03_events.tsv
+                sub-C412_ses-task_task-graphlearning_run-04_bold.json
+                sub-C412_ses-task_task-graphlearning_run-04_bold.nii.gz
+                sub-C412_ses-task_task-graphlearning_run-04_events.tsv
+                sub-C412_ses-task_task-graphlearning_run-05_bold.json
+                sub-C412_ses-task_task-graphlearning_run-05_bold.nii.gz
+                sub-C412_ses-task_task-graphlearning_run-05_events.tsv
+```
+`fw-heudiconv` allows users to curate datasets into BIDS on Flywheel. For more information on BIDS, see [here](https://bids-specification.readthedocs.io/en/stable/)
+
 # What is a Heuristic?
 
 As mentioned previously, a heuristic is a discrete set of rules specifying how to name different imaging files in a directory, based on properties in the image header. For `fw-heudiconv`, this set of rules is best specified in a python file. Here's an example:
