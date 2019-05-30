@@ -7,7 +7,7 @@ If running as a command line tool:
 2. Download the package from pip with `pip install fw-heudiconv`, OR [Clone or download this repository](https://github.com/PennBBL/fw-heudiconv) to your machine.
 
 If running on Flywheel:
-1. Install the `fw-heudiconv` gear.
+1. Install the `Flywheel Heudiconv` gear.
 
 2. Design your heuristic file
 
@@ -24,7 +24,7 @@ Use the flag `--dry_run=True` to test your heuristic.
 ---
 # Overview
 
-`fw-heudiconv` is based on the popular `heudiconv` software, ["a flexible DICOM converter for organizing brain imaging data into structured directory layouts"](https://heudiconv.readthedocs.io/en/latest/). `heudiconv` makes use of a user defined heuristic — a discrete set of rules — to standardise naming conventions within the user's project directory. On Flywheel, where processes, analyses, and curation are all automated in the context of BIDS, correct naming is critical. Leveraging `heudiconv`'s conventions and philosophy, `fw-heudiconv` allows users to systemmatically and consistently curate BIDS-valid datasets on Flywheel with most of the bells and whistles included. For an in-depth walkthrough of `heudiconv`, check out [this example](http://reproducibility.stanford.edu/bids-tutorial-series-part-2a/) from Stanford.
+Flywheel HeuDiConv (or `fw-heudiconv`) is based on the popular `heudiconv` software, ["a flexible DICOM converter for organizing brain imaging data into structured directory layouts"](https://heudiconv.readthedocs.io/en/latest/). `heudiconv` makes use of a user defined heuristic — a discrete set of rules — to standardise naming conventions within the user's project directory. On Flywheel, where processes, analyses, and curation are all automated in the context of BIDS, correct naming is critical. Leveraging `heudiconv`'s conventions and philosophy, `fw-heudiconv` allows users to systemmatically and consistently curate BIDS-valid datasets on Flywheel with most of the bells and whistles included. For an in-depth walkthrough of `heudiconv`, check out [this example](http://reproducibility.stanford.edu/bids-tutorial-series-part-2a/) from Stanford.
 
 # BIDS
 
