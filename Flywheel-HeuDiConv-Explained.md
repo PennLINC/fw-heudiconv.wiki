@@ -254,13 +254,13 @@ There's a lot going on here, so let's break it down.
 
 ## Heuristic Breakdown: create_key()
 
-This is the heavy lifting on the user's side. This function defines the template for a naming convention that the user wants to eventually to be filled in. For example, to create a BIDS compliant T1 name:
+This is the heavy lifting on the user's side. This function defines the template for a naming convention that the user wants to eventually to be filled in. For example, to create a BIDS compliant T1 scan name:
 
 ```
 t1w = create_key('sub-{subject}/{session}/anat/sub-{subject}_{session}_T1w')
 ```
 
-In this line, the characters within `{}` are to be filled with case-specific values. You can use `create_key()` to create any number of keys for any number of different scan types, as long as you can fill in the fields for every that will meet the corresponding criteria.
+In this line, the characters within `{}` are the key-value pairs that will be filled in with case-specific values as `fw-heudiconv` loops over your data. You can use `create_key()` to create any number of keys for any number of different scan types, as long as you can fill in the fields for every key-value pair that will meet the corresponding criteria.
 
 ```
 nback_HiConHiLoWMgated_run1 = create_key(
@@ -270,14 +270,14 @@ nback_HiConHiLoWMgated_run1 = create_key(
 
 ## Heuristic Breakdown: infotodict()
 
-This function does the heavy lifting on the computational side. This function extracts sequence information (e.g. from the image header) so that the user can specify to which template the image goes to. The object `info` is a dictionary, where we store lists of all of the scans that belong to a certain template. For example, the T1 we specified earlier:
+This function does the heavy lifting on the computational side. This function extracts sequence information from the image header, so that the user can specify to which template the image goes to. The object `info` is a dictionary, where`fw-heudiconv` stores lists of all of the scans that belong to a certain template. For example, the T1 we specified earlier:
 
 ```
 if "anat_t1w" in protocol:
     info[t1w].append(s.series_id)
 ```
 
-The T1 scan (which is an object called `s`) has a property named `protocol`. This protocol field, for all T1 scans, *should* contain the text "anat_t1w". If this is the case, `s` will be added to the appropriate list in the dictionary.
+The T1 scan (which is an object called `s`) has a property named `protocol`. In our heuristic, this protocol field, for all T1 scans, *should* contain the text "anat_t1w". If this is the case, `s` will be added to the appropriate list in the dictionary.
 
 If this is confusing, don't be discouraged — much of this process is abstracted very well by `heudiconv`; all that is required of the user is to know what properties in their scans' headers best discriminate different scans, and to express that in a series of `if-else` statements (see the full heuristic example). For example, if you know your protocol "*n*-back" has the string "back", in it, you will always be able to do:
 
@@ -299,7 +299,7 @@ Understanding the different fields in your scans, and the values that they can t
 
 ## Metadata, Fieldmap Intentions, & Extended BIDS
 
-One advantage of `fw-heudiconv` is that we can use it to specify BIDS metadata that normally wouldn't be added through `heudiconv`. This can be any field you want to specify, for example setting `EchoTime1` and `EchoTime2` for fieldmaps with phase diffs:
+One advantage of `fw-heudiconv` is that we can use it to specify BIDS metadata that normally wouldn't be added through `heudiconv`. This can be any field you want to specify, for example setting `EchoTime1` and `EchoTime2` for all the fieldmaps with phase diffs:
 ```
 MetadataExtras = {
     fmap_run1_ph: {
@@ -309,7 +309,7 @@ MetadataExtras = {
 }
 ```
 
-As you can see, it's simply a dictionary with values you want to be added to certain templates (in this case, the template for `fmap_run1_ph`).
+As you can see, it's simply a dictionary with values you want to be added to certain templates (in this case, the template for `fmap_run1_ph` should always have `EchoTime1` and `EchoTime2`, which Flywheel wouldn't have inferred itself).
 
 Additionally, with this method we can specify the list of files for which fieldmaps are intended:
 ```
