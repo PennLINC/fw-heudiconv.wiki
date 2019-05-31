@@ -26,7 +26,7 @@ Use the flags `--subject <subject list>` and/or `--session <sessions list>` to f
 
 **The Output**
 
-The output is a tab-separated file that summarises sequence information for the query. Only unique combinations of a handful of columns are shown, to reduce redundancy in case your project has a large number of scans. Here's an example:
+The output is a tab-separated file that summarises sequence information for the query. Only unique combinations of a handful of columns are shown, to reduce redundancy in case your project has a large number of scans. Here's an example (some columns have been removed for potential PHI):
 
 | total_files_till_now | example_dcm_file                                             | series_id                | dcm_dir_name                        | dim1 | dim2 | dim3 | dim4 | TR   | TE      | protocol_name           | is_motion_corrected | is_derived | series_description      | sequence_name | image_type                                         | series_uid                                                  | 
 |----------------------|--------------------------------------------------------------|--------------------------|-------------------------------------|------|------|------|------|------|---------|-------------------------|---------------------|------------|-------------------------|---------------|----------------------------------------------------|-------------------------------------------------------------| 
@@ -41,3 +41,5 @@ The output is a tab-separated file that summarises sequence information for the 
 
 Using this table, we can attempt to construct a heuristic.
 
+Step 2: Writing a Heuristic File
+---
