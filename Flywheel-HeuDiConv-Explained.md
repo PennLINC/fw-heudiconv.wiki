@@ -4,7 +4,7 @@ Flywheel HeuDiConv (or `fw-heudiconv`) is based on the popular `heudiconv` softw
 
 # BIDS
 
-BIDS stands for Brain Imaging Directory Structure, and is a standard format for organizing and storing brain imaging data. It prioritizes having imaging scans located in a nested directory structure where the top level is the subject, followed by the imaging session, followed by the modality of measurement. Each imaging file (typically `.nii` format) must have an associated `.json` dictionary, known as a sidecar, that presents the image's metadata. Lastly, the filenames must adhere to a `{key}-{value}.{extension}` naming convention, where key-value pairs are separated by underscores `_`. A dataset description file and a .bidsignore file are also necessary. An example BIDS directory looks like this:
+BIDS stands for Brain Imaging Directory Structure, and is a standard format for organizing and storing brain imaging data. It's a philosophy of organisation that prioritizes having imaging scans located in a nested directory structure, where the top level is the subject label, followed by the imaging session label, followed by the modality of measurement. Each imaging file (typically `.nii` format) must have an associated `.json` dictionary, known as a sidecar, that presents the image's metadata. Lastly, the filenames must adhere to a `{key}-{value}.{extension}` naming convention, where key-value pairs are separated by underscores `_`. A dataset description file and a .bidsignore file are also necessary. An example BIDS directory looks like this:
 ```
 bids_dataset/
     .bidsignore
