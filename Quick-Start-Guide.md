@@ -1,7 +1,5 @@
 # Heudiconv-Style BIDS curation for Flywheel
 
-## Quick Start Guide
-
 As a command line tool:
 ---
 
