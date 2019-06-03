@@ -43,3 +43,83 @@ Using this table, we can attempt to construct a heuristic.
 
 Step 2: Writing a Heuristic File
 ---
+The next step is to craft your heuristic file. This is a Python script that you can write in any code or text editor. If you're new to writing code in Python, I recommend [this guide](https://www.w3schools.com/python/default.asp), however, it's not necessary to know *how to code* to complete this step; only *how the code is meant to work*. Here's what you must do:
+
+1. Define the templates for your filenames
+You do this by first defining the function that creates templates:
+```
+def create_key(template, outtype=('nii.gz',), annotation_classes=None):
+    if template is None or not template:
+        raise ValueError('Template must be a valid format string')
+    return template, outtype, annotation_classes
+```
+
+This function will return a template that will be used to check and manipulate your filenames into BIDS. Once you've defined this function, you can create templates for your imaging files' names. For example, a template for T1 in BIDS looks like this:
+
+```
+t1w = create_key(
+    'sub-{subject}/{session}/anat/sub-{subject}_{session}_T1w')
+```
+
+Based on your knowledge of your imaging sessions, and the data you get from `fw-heudiconv-tabulate`, you can craft keys that will accommodate the curation of BIDS for every scan session in your project.
+
+Lastly, define the function that gathers and applied the conversion to each of your scans' names. This function, `infotodict`, is where you'll need to use your sequence info table to define the logic that best separates your scan types. In the function, `info` is a python dictionary of templates for each of your scan types, where the values for each key is going to be a list of the files that match that template. So, to assign a file to a template, use `if-else` statements (in programming, called "boolean" logic) to define the decision rules of what-goes-where.
+
+```
+def infotodict(seqinfo):
+    """Heuristic evaluator for determining which runs belong where
+    allowed template fields - follow python string module:
+    item: index within category
+    subject: participant id
+    seqitem: run number during scanning
+    subindex: sub index within group
+    """
+
+    last_run = len(seqinfo)
+
+    info = {
+        # baseline
+        t1w: [], t2w: [],
+
+        # field map
+        fmap_run1_ph: [], fmap_run1_mag: [],
+
+        # task
+        fmap_pa_run1: [], fmap_ap_run1: [],
+    }
+
+    for s in seqinfo:
+        protocol = s.protocol_name.lower()
+
+        # Baseline Anatomicals
+        if "anat_t1w" in protocol:
+            info[t1w].append(s.series_id)
+        elif "anat_t2w" in protocol:
+            info[t2w].append(s.series_id)
+
+        # fmaps
+        elif "fmap_run-01" in protocol and "M" in s.image_type:
+            info[fmap_run1_mag].append(s.series_id)
+        elif "fmap_run-01" in protocol and "P" in s.image_type:
+            info[fmap_run1_ph].append(s.series_id)
+
+        elif "fmap_run-02" in protocol and "M" in s.image_type:
+            info[fmap_run2_mag].append(s.series_id)
+        elif "fmap_run-02" in protocol and "P" in s.image_type:
+            info[fmap_run2_ph].append(s.series_id)
+
+        # Task day
+        elif "acq-fMRIdistmap_dir-PA_run-01" in s.protocol_name:
+            info[fmap_pa_run1].append(s.series_id)
+        elif "acq-fMRIdistmap_dir-AP_run-01" in s.protocol_name:
+            info[fmap_ap_run1].append(s.series_id)
+
+    return info
+
+```
+So for example, if we know we have a couple of different types of task scans, we can use the data in the protocol name to separate one run from another.
+
+Finish writing your heuristic and save the file as a Python script (a file with the extension `.py`).
+
+Step 3: Running `fw-heudiconv-curate`
+---
