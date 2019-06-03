@@ -10,7 +10,7 @@ Once you understand what BIDS is, use the tabulation tool to extract and summari
 
 **At the command line**
 ```
-fw-heudiconv-tabulate --project 'gear_testing' --path .
+fw-heudiconv-tabulate --project 'MyProject' --path .
 ```
 Use the flags `--subject <subject list>` and/or `--session <sessions list>` to filter, and `--dry_run` to only print to console and not download. Otherwise, `fw-heudiconv` will download the output to the location specified in `--path`.
 
@@ -149,7 +149,7 @@ Lastly, you will run the curation tool to apply your changes.
 
 **At the command line**
 ```
-fw-heudiconv-curate --project 'gear_testing' --heuristic MyHeuristicFile.py
+fw-heudiconv-curate --project 'MyProject' --heuristic MyHeuristicFile.py
 ```
 Use the flags `--subject <subject list>` and/or `--session <sessions list>` to filter, and `--dry_run` to test your heuristic and only print the changes to the console.
 
