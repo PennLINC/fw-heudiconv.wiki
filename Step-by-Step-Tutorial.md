@@ -154,6 +154,7 @@ fw-heudiconv-curate --project 'gear_testing' --heuristic MyHeuristicFile.py
 Use the flags `--subject <subject list>` and/or `--session <sessions list>` to filter, and `--dry_run` to test your heuristic and only print the changes to the console.
 
 **In the GUI**
+
 0. Upload your heuristic file to your project.
 1. Select a session in your project.
 2. Click "Run Gear" from the Acquisition Viewer.
