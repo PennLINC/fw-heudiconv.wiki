@@ -119,7 +119,47 @@ def infotodict(seqinfo):
 ```
 So for example, if we know we have a couple of different types of task scans, we can use the data in the protocol name to separate one run from another.
 
+Optionally, you can add extra metadata at the end of your heuristic. These are key-value pairs that will be manually inserted into the BIDS sidecar. To add `EchoTime1` and `EchoTime2` to every fieldmap template:
+
+```
+MetadataExtras = {
+    fmap_run1_ph: {
+        "EchoTime1": 0.004,
+        "EchoTime2": 0.006
+    }
+}
+```
+
+A last option is adding `IntendedFor` lists that specify which scan templates are dependent on specific fieldmap templates. In this case, the fieldmaps below are *intended for* fieldmap correction in any file that matches the template in the list:
+
+```
+IntendedFor = {
+    # task visit
+    fmap_pa_run1: [ 'sub-{subject}/{session}/func/sub-{subject}_{session}_task-flanker_bold' ],
+    fmap_ap_run1: [ 'sub-{subject}/{session}/func/sub-{subject}_{session}_task-flanker_bold' ]
+
+}
+```
+
 Finish writing your heuristic and save the file as a Python script (a file with the extension `.py`).
 
 Step 3: Running `fw-heudiconv-curate`
 ---
+Lastly, you will run the curation tool to apply your changes.
+
+**At the command line**
+```
+fw-heudiconv-curate --project 'gear_testing' --heuristic MyHeuristicFile.py
+```
+Use the flags `--subject <subject list>` and/or `--session <sessions list>` to filter, and `--dry_run` to test your heuristic and only print the changes to the console.
+
+**In the GUI**
+0. Upload your heuristic file to your project.
+1. Select a session in your project.
+2. Click "Run Gear" from the Acquisition Viewer.
+3. Select "Analysis Gear" and select "Flywheel HeuDiConv".
+4. An input file is necessary; this is your heuristic script.
+5. In the "Configuration" tab, type "Curate" into the "Action" field, to curate your dataset into BIDS.
+6. In the "Configuration" tab, check/uncheck "Do whole project", based on your preference. If not checked, `fw-heudiconv` will operate only on the session the gear initiated from.
+7. In the "Configuration" tab, check/uncheck "Dry run". Dry run just prints all of the proposed changes to the console, which is stored in the gear log. Otherwise, it will apply the changes to the project.
+8. Hit "Run Gear".
