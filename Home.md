@@ -11,4 +11,4 @@ Flywheel HeuDiConv (or `fw-heudiconv`, pronounced /fwuː di kɑː n(v)/) is a Py
 
 `fw-heudiconv` brings all of these benefits to the Flywheel data warehousing platform, allowing you to curate your Flywheel datasets in a matter of minutes from the command line or right in the Flywheel web interface.
 
-Check out the [Quick Start Guide](https://github.com/PennBBL/fw-heudiconv/wiki/Quick-Start-Guide) to get started right away, or the [Explained](https://github.com/PennBBL/fw-heudiconv/wiki/Flywheel-HeuDiConv-Explained) and [Step-by-Step](https://github.com/PennBBL/fw-heudiconv/wiki/Step-by-Step-Tutorial) pages for in-depth instruction.
+Check out the [Quick Start Guide](https://github.com/PennBBL/fw-heudiconv/wiki/Quick-Start-Guide) to get started right away, or the [Explained](https://github.com/PennBBL/fw-heudiconv/wiki/Flywheel-HeuDiConv-Explained) and [Step-by-Step](https://github.com/PennBBL/fw-heudiconv/wiki/Step-by-Step-Curation-Tutorial) pages for in-depth instruction.
