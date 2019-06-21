@@ -1,6 +1,6 @@
 Welcome to the `fw-heudiconv` wiki!
 
-Flywheel HeuDiConv (or `fw-heudiconv`, pronounced /fwuː di kɑː n(v)/) is a Python-based toolkit that leverages the flexibility and comprehensiveness of [Heudiconv](https://heudiconv.readthedocs.io/en/latest/) to curate neuroimaging data on Flywheel into a BIDS-valid format.
+Flywheel HeuDiConv (or `fw-heudiconv`, pronounced /f wu di kɑ n(v)/) is a Python-based toolkit that leverages the flexibility and comprehensiveness of [Heudiconv](https://heudiconv.readthedocs.io/en/latest/) to curate neuroimaging data on Flywheel into a BIDS-valid format.
 
 [Brain Imaging Data Structure](http://bids.neuroimaging.io/) (or BIDS) is an important recent development in the neuroimaging field that provides guidelines on how to structure, name, and share neuroimaging data. By adhering to the BIDS specifications, you can:
 
