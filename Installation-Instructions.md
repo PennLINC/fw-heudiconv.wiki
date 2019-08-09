@@ -43,7 +43,7 @@ Activate your environment, so that any packages you install or use stay restrict
 ```
 $ source activate flywheel
 ```
-# Download fw-heudiconv from pip
+# Download `fw-heudiconv` from pip
 
 The fw-heudiconv code is hosted on pip: **pip is a standard package-management system used to install and manage software packages written in Python**
 
