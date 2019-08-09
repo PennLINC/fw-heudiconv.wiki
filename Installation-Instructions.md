@@ -66,3 +66,11 @@ Once installed and logged in, you should see your username when you do:
 $ fw status
 $ You are currently logged in as Tinashe Tapera to https://upenn.flywheel.io
 ```
+
+# Updating `fw-heudiconv`
+
+If you already have `fw-heudiconv` and wish to update to the latest version, just do:
+
+```
+$ pip install --upgrade fw-heudiconv
+```
