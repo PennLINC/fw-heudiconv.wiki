@@ -317,3 +317,12 @@ fmap_ap_run1: [ 'sub-{subject}/{session}/func/sub-{subject}_{session}_task-flank
 ```
 
 If you have other templates (e.g. asl) that are not currently covered by the official BIDS specifications, you can add special metadata to these templates in this section too.
+
+Lastly, use `ReplaceSubject()` or `ReplaceSession()` to define a function that will take each subject's/session's label and replace it as you see fit. E.g. to remove leading zeros:
+```
+def ReplaceSubject(subj_label):
+
+    return str(int(subj_label))
+```
+
+This only manipulates the BIDS metadata, so your Flywheel objects remain unaffected.
