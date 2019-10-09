@@ -318,6 +318,8 @@ fmap_ap_run1: [ 'sub-{subject}/{session}/func/sub-{subject}_{session}_task-flank
 
 If you have other templates (e.g. asl) that are not currently covered by the official BIDS specifications, you can add special metadata to these templates in this section too.
 
+**New**: You can also use `fw-heudiconv-meta` to upload metadata files as specified in the [BIDS spec](https://bids-specification.readthedocs.io/en/stable/03-modality-agnostic-files.html). At the command line you can choose to upload a file and the file will automatically be attached to the project (for CHANGES, data_description.json, README, participants.tsv, etc.) or the subject (for each subject's *_sessions.tsv file), and at both the command line and in the GUI you can choose to have participants.tsv and each subject's *_sessions.tsv file automatically generated including the BIDS ID numbers and the Flywheel object ID numbers.
+
 Lastly, use `ReplaceSubject()` or `ReplaceSession()` to define a function that will take each subject's/session's label and replace it as you see fit. E.g. to remove leading zeros:
 ```
 def ReplaceSubject(subj_label):
@@ -326,3 +328,11 @@ def ReplaceSubject(subj_label):
 ```
 
 This only manipulates the BIDS metadata, so your Flywheel objects remain unaffected.
+
+## Clearing your Data
+
+If you want to clear your BIDS data you can do so with `fw-heudiconv-clear`, and use the `--project --subject --session` flags to remove BIDS data from specific targets. This will not delete any of your images (.nii or .dcm files), and only removes the BIDS information from the Flywheel objects.
+
+## Validate your Data
+
+You can also use the `fw-heudiconv-validate` tool to use the [official BIDS validator](https://github.com/bids-standard/bids-validator) to validate your Flywheel data. You can point it either to a local directory that you have already exported with `fw-heudiconv-export`, or use the flag `--flywheel` and the `--project --subject --session` flags to validate specific data on Flywheel.
