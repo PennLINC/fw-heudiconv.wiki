@@ -10,7 +10,7 @@ https://docs.conda.io/en/latest/miniconda.html.
 
 You can check if you have this successfully by going to the terminal and doing:
 ```
-$ which conda
+$ which conda [macOS]
 ```
 # Start a virtual environment
 
