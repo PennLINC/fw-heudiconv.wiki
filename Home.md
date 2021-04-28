@@ -1,4 +1,6 @@
-Welcome to the `fw-heudiconv` wiki!
+Welcome to the FlywheelTools wiki!
+
+FlywheelTools comprises of two toolkits — `flaudit` and `fw-heudiconv`.
 
 Flywheel HeuDiConv (or `fw-heudiconv`, pronounced /f wu di kɑ n(v)/) is a Python-based toolkit that leverages the flexibility and comprehensiveness of [Heudiconv](https://heudiconv.readthedocs.io/en/latest/) to curate neuroimaging data on Flywheel into a BIDS-valid format.
 
